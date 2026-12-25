@@ -1,0 +1,7 @@
+node_modules/
+# software factory (added by factory init)
+.factory/state/
+.factory/worktrees/
+.factory/backup/
+.factory/STOP
+docs/factory/runs/*/

@@ -1,0 +1,61 @@
+{
+  "_what_this_is": [
+    "Deliberate defects injected into REAL source on a throwaway copy. Each must make",
+    "the gates or the app check go red. One that escapes is a class of bug that can",
+    "currently merge with nobody reading the diff.",
+    "",
+    "THIS FILE IS PROTECTED. A builder that can edit its own defect set can pass it."
+  ],
+  "_how_to_write_one": [
+    "id      a name that says what broke, not which line changed",
+    "file    path relative to the repo root",
+    "find    an exact snippet from that file. Keep it SHORT and distinctive: a long",
+    "        anchor breaks the moment anyone reformats, and a broken anchor is",
+    "        reported as NOT_INJECTED rather than silently passing",
+    "replace what to put there instead",
+    "why     what it would mean if this escaped. Write it before you know whether it",
+    "        does; it is the sentence you will read when it escapes"
+  ],
+  "_start_here": [
+    "Six or seven is a real set. Aim at the seams, not at syntax:",
+    "  - an invariant inverted        (a comparison flipped)",
+    "  - a counter that stops moving  (the value exists, never changes)",
+    "  - an output made constant      (always the same answer)",
+    "  - an error path that succeeds  (the guard returns instead of raising)",
+    "  - a persistence write dropped  (works until a restart)",
+    "  - an off-by-one at a boundary  (right on average, wrong at the edge)",
+    "",
+    "If the product has a screen, add these three. Every archetype above is",
+    "logic-shaped, so a set built only from them never exercises the rungs a browser",
+    "exists for, and all three are one-line edits in CSS or a template:",
+    "  - a colour that stops tracking state  (the class is set, the value is fixed)",
+    "  - an element that stays visible       (the hide is removed; the data is right)",
+    "  - a computed dimension pinned         (a width hardcoded, not derived)",
+    "",
+    "READ WHICH RUNG CAUGHT EACH ONE. If every line says 'by unit', the set is not",
+    "finished: add one only an end-to-end assertion would notice, and one only a",
+    "holdout would."
+  ],
+  "_aiming_is_not_landing": [
+    "Treat 'aimed at rung X' as a hypothesis. A defect aimed at a rung must be",
+    "INVISIBLE to every rung that runs before it, or it measures the earlier one twice.",
+    "Move it until the report agrees with you. Expect re-aiming to find a weak",
+    "assertion: a property that holds for a subset is not a check on the whole."
+  ],
+  "_copy": "What to copy into each throwaway build (tracked files; empty means all). Keep it small; this runs once per defect.",
+  "copy": [],
+  "_link": "Folders linked into each copy instead of copied (dependencies). Missing ones are skipped.",
+  "link": ["node_modules"],
+  "_rungs": [
+    "The rungs run in order, cheapest first; the first that goes red caught the defect.",
+    "Default (no rungs key): every gate in .factory/config.json that runs at the deep",
+    "level, in config order, then holdouts. Set rungs to a list of gate names (and",
+    "holdouts) to change the order or leave a rung out."
+  ],
+  "_who_writes_it": [
+    "The owner, and the manager at each milestone: it proposes defects anchored in the",
+    "code the phase built, and the driver appends the ones whose anchor is unique",
+    "(author: manager). Nothing ever edits or removes a defect."
+  ],
+  "defects": []
+}

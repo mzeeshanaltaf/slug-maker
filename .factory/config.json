@@ -1,0 +1,93 @@
+{
+  "gates": {
+    "lint": {
+      "cmd": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "required": true,
+      "levels": [
+        "fast",
+        "full",
+        "deep"
+      ]
+    },
+    "unit": {
+      "cmd": [
+        "npm",
+        "test"
+      ],
+      "required": true,
+      "levels": [
+        "full",
+        "deep"
+      ]
+    },
+    "build": {
+      "cmd": [
+        "node",
+        "scripts/build.mjs"
+      ],
+      "required": true,
+      "levels": [
+        "full",
+        "deep"
+      ]
+    },
+    "audit": {
+      "cmd": [
+        "mini-app-audit-tool-not-installed"
+      ],
+      "required": false,
+      "levels": [
+        "deep"
+      ]
+    }
+  },
+  "models": {
+    "builder": "opus",
+    "reviewer": "opus",
+    "checker": "sonnet",
+    "manager": "opus"
+  },
+  "protectedPaths": [
+    "MISSION.md",
+    "engineering.md",
+    "harness/**",
+    ".factory/**",
+    ".claude/**",
+    ".ignore"
+  ],
+  "testGlobs": [
+    "test/**",
+    "**/*.test.mjs"
+  ],
+  "runtime": {
+    "start": [
+      "node",
+      "server.mjs",
+      "--port",
+      "{port}"
+    ],
+    "prepare": [
+      "npm",
+      "run",
+      "db:fresh"
+    ],
+    "healthPath": "/health",
+    "buildIdPath": "/build-id",
+    "freshStateEnv": "MINI_DB",
+    "env": {
+      "MINI_DB": "{state}/db.json"
+    },
+    "timeoutSec": 30
+  },
+  "deploy": {
+    "target": "coolify",
+    "smoke": [
+      "node",
+      "scripts/e2e.mjs"
+    ]
+  }
+}

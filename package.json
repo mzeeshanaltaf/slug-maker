@@ -1,0 +1,17 @@
+{
+  "name": "slug-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns text into URL slugs over HTTP. A small app to try Software Factory deploys with.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/build.mjs",
+    "db:fresh": "node scripts/prepare.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
