@@ -1,5 +1,4 @@
-// Turn text into a URL slug. Known bug (fixed by the prove-test fixtures): it keeps
-// upper-case letters, so "Hello World" becomes "Hello-World".
+// Turn text into a URL slug: "Hello World" becomes "hello-world".
 export function slugify(text) {
-  return text.trim().split(/\s+/).filter(Boolean).join("-");
+  return text.trim().toLowerCase().split(/\s+/).filter(Boolean).join("-");
 }
