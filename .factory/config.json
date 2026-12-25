@@ -88,6 +88,8 @@
     "smoke": [
       "node",
       "scripts/e2e.mjs"
-    ]
+    ],
+    "previewAppUuid": "xvfm0ygtl1rq5cj7varzqylk",
+    "previewDomain": "slug-maker-preview.zeeshanai.cloud"
   }
 }
